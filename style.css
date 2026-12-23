@@ -1,0 +1,1239 @@
+
+/* ========================================
+   KZ DIGITAL - IDENTIDADE VISUAL OFICIAL
+   PRETO, VERMELHO E BRANCO
+   VERSÃO PROFISSIONAL E RESPONSIVA
+======================================== */
+
+:root {
+    --preto: #090909;
+    --fundo: #111111;
+    --card: #191919;
+    --vermelho: #e50914;
+    --vermelho-hover: #ff252f;
+    --branco: #ffffff;
+    --cinza: #c0c0c0;
+    --cinza-claro: #e5e5e5;
+    --borda: #303030;
+    --sombra: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+/* ========================================
+   CONFIGURAÇÕES GERAIS
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--preto);
+    color: var(--branco);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+::selection {
+    background: var(--vermelho);
+    color: var(--branco);
+}
+
+/* ========================================
+   CABEÇALHO
+======================================== */
+
+.cabecalho {
+    background: rgba(9, 9, 9, 0.97);
+    border-bottom: 2px solid var(--vermelho);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+}
+
+.menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 80px;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 190px;
+    min-width: 190px;
+    height: 75px;
+    overflow: visible;
+    flex-shrink: 0;
+}
+
+.logo img {
+    display: block;
+    width: 190px;
+    height: 65px;
+    max-width: none;
+    object-fit: contain;
+    visibility: visible;
+    opacity: 1;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+nav a {
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    transition: color 0.3s ease;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--vermelho);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--branco);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ========================================
+   PÁGINA INICIAL
+======================================== */
+
+.inicio {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(229, 9, 20, 0.19),
+            transparent 60%
+        ),
+        linear-gradient(
+            135deg,
+            #080808,
+            #191919
+        );
+
+    border-bottom: 1px solid var(--borda);
+    position: relative;
+    overflow: hidden;
+}
+
+.inicio::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(229, 9, 20, 0.12);
+    border-radius: 50%;
+    top: -180px;
+    right: -100px;
+}
+
+.inicio-conteudo,
+.inicio .container {
+    max-width: 900px;
+    position: relative;
+    z-index: 1;
+    animation: aparecer 0.9s ease both;
+}
+
+.destaque {
+    display: inline-block;
+    color: var(--branco);
+    border: 1px solid rgba(229, 9, 20, 0.7);
+    background: rgba(229, 9, 20, 0.12);
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.inicio h1 {
+    font-size: clamp(36px, 5vw, 62px);
+    line-height: 1.15;
+    margin-bottom: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+}
+
+.inicio h1 span {
+    color: var(--vermelho);
+    display: block;
+}
+
+.inicio p {
+    max-width: 680px;
+    margin: 0 auto 35px;
+    color: var(--cinza-claro);
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   BOTÕES
+======================================== */
+
+.botao {
+    display: inline-block;
+    background: var(--vermelho);
+    color: var(--branco);
+    padding: 15px 28px;
+    border: 1px solid var(--vermelho);
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(229, 9, 20, 0.25);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.botao:hover {
+    background: var(--vermelho-hover);
+    border-color: var(--vermelho-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(229, 9, 20, 0.4);
+}
+
+.botao:focus-visible,
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--branco);
+    outline-offset: 4px;
+}
+
+/* ========================================
+   SEÇÕES GERAIS
+======================================== */
+
+.secao {
+    padding: 85px 0;
+}
+
+.secao:nth-of-type(even) {
+    background: var(--fundo);
+}
+
+.secao h2 {
+    font-size: clamp(28px, 4vw, 36px);
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 15px;
+    font-weight: 800;
+}
+
+.secao h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 65px;
+    height: 4px;
+    background: var(--vermelho);
+    border-radius: 5px;
+}
+
+.descricao-secao,
+.subtitulo {
+    color: var(--cinza);
+    line-height: 1.8;
+    font-size: 16px;
+    max-width: 750px;
+    margin-bottom: 35px;
+}
+
+/* ========================================
+   CARDS E GRADES
+======================================== */
+
+.cards,
+.grade-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: linear-gradient(145deg, #202020, #121212);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 30px 25px;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: var(--vermelho);
+    box-shadow: 0 12px 30px rgba(229, 9, 20, 0.15);
+}
+
+.card h3 {
+    color: var(--branco);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: var(--cinza);
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.card .botao {
+    margin-top: 10px;
+}
+
+/* ========================================
+   SERVIÇOS
+======================================== */
+
+.servicos {
+    background: #101010;
+}
+
+.servicos .card {
+    border-top: 3px solid var(--vermelho);
+}
+
+.servicos .card:hover {
+    background: linear-gradient(145deg, #252525, #151515);
+}
+
+/* ========================================
+   DIFERENCIAIS
+======================================== */
+
+.diferenciais {
+    background: #151515;
+}
+
+.diferenciais h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.diferenciais h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.diferenciais .subtitulo,
+.diferenciais .descricao-secao {
+    max-width: 700px;
+    margin: 0 auto 35px;
+    text-align: center;
+}
+
+.diferenciais .card {
+    border-top: 3px solid var(--vermelho);
+}
+
+.diferenciais .card:hover {
+    background: linear-gradient(145deg, #292929, #151515);
+}
+
+/* ========================================
+   PORTFÓLIO
+======================================== */
+
+.portfolio {
+    background: #101010;
+}
+
+.portfolio h2 {
+    text-align: center;
+}
+
+.portfolio h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.portfolio .subtitulo,
+.portfolio .descricao-secao {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.portfolio .cards,
+.portfolio .grade-cards {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+    margin: 35px auto 0;
+}
+
+.projeto {
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 20px;
+    border-radius: 16px;
+    border-left: 4px solid var(--vermelho);
+    overflow: hidden;
+}
+
+.projeto .imagem-projeto {
+    display: block;
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    border: 1px solid var(--borda);
+}
+
+.projeto .categoria {
+    display: inline-block;
+    color: #ff444d;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.projeto h3 {
+    color: var(--branco);
+    font-size: 23px;
+    margin: 10px 0 15px;
+}
+
+.projeto p {
+    color: var(--cinza);
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+/* ========================================
+   DEPOIMENTOS E COMPROMISSO
+======================================== */
+
+.depoimentos {
+    background: #0d0d0d;
+}
+
+.depoimentos h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.depoimentos h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.depoimentos .subtitulo,
+.depoimentos .descricao-secao {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.depoimentos .cards,
+.depoimentos .grade-cards {
+    grid-template-columns: 1fr;
+    max-width: 650px;
+    margin: auto;
+}
+
+.depoimento {
+    text-align: center;
+    border-bottom: 3px solid var(--vermelho);
+}
+
+.depoimento .aspas {
+    color: var(--vermelho);
+    font-size: 55px;
+    font-weight: bold;
+}
+
+.depoimento h3 {
+    margin-top: 20px;
+    color: var(--branco);
+}
+
+.depoimento .cliente {
+    color: var(--vermelho);
+    font-size: 13px;
+}
+
+/* ========================================
+   CONTATO
+======================================== */
+
+#contato {
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            rgba(229, 9, 20, 0.15),
+            transparent 50%
+        ),
+        linear-gradient(135deg, #171717, #090909);
+
+    text-align: center;
+    border-top: 1px solid var(--borda);
+}
+
+#contato h2 {
+    text-align: center;
+}
+
+#contato h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+#contato p {
+    color: var(--cinza-claro);
+    font-size: 18px;
+    max-width: 700px;
+    margin: 0 auto 25px;
+    line-height: 1.8;
+}
+
+/* ========================================
+   RODAPÉ
+======================================== */
+
+.rodape {
+    background: #080808;
+    border-top: 2px solid var(--vermelho);
+    padding-top: 50px;
+    text-align: left;
+}
+
+.rodape-conteudo {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.rodape-marca img {
+    display: block;
+    width: 190px;
+    height: 75px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.rodape-marca p {
+    color: var(--cinza);
+    margin-top: 15px;
+}
+
+.rodape h3 {
+    color: var(--branco);
+    margin-bottom: 18px;
+}
+
+.rodape-links,
+.rodape-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rodape a {
+    color: var(--cinza);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.rodape a:hover {
+    color: var(--vermelho);
+}
+
+.rodape-final {
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    padding: 20px;
+}
+
+.rodape-final p {
+    color: #999999;
+    font-size: 13px;
+}
+
+/* ========================================
+   BOTÃO FLUTUANTE DO WHATSAPP
+======================================== */
+
+.whatsapp-flutuante {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 9999;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+
+    background: #25D366;
+    color: #ffffff;
+
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.whatsapp-flutuante svg {
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+}
+
+.whatsapp-flutuante:hover {
+    background: #1ebe5d;
+    transform: translateY(-4px);
+}
+
+/* ========================================
+   ANIMAÇÕES
+======================================== */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 900px) {
+
+    .cards,
+    .grade-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .menu {
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+
+    .logo {
+        width: 160px;
+        min-width: 160px;
+    }
+
+    .logo img {
+        width: 160px;
+    }
+
+    .rodape-conteudo {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rodape-marca {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ========================================
+   CELULARES
+======================================== */
+
+@media (max-width: 600px) {
+
+    html {
+        scroll-padding-top: 125px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .menu {
+        flex-direction: column;
+        justify-content: center;
+        padding: 12px 0;
+        gap: 8px;
+    }
+
+    .logo {
+        width: 155px;
+        min-width: 155px;
+        height: 55px;
+    }
+
+    .logo img {
+        width: 155px;
+        height: 55px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px 16px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .inicio {
+        min-height: 480px;
+        padding: 65px 0;
+    }
+
+    .inicio h1 {
+        font-size: clamp(34px, 9vw, 42px);
+    }
+
+    .inicio p {
+        font-size: 16px;
+    }
+
+    .destaque {
+        font-size: 10px;
+    }
+
+    .secao {
+        padding: 55px 0;
+    }
+
+    .secao h2 {
+        font-size: 28px;
+    }
+
+    .cards,
+    .grade-cards {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .card {
+        padding: 25px 20px;
+    }
+
+    .portfolio .cards,
+    .portfolio .grade-cards {
+        max-width: 100%;
+    }
+
+    .projeto {
+        max-width: 100%;
+    }
+
+    .projeto .imagem-projeto {
+        height: 170px;
+    }
+
+    .botao {
+        padding: 14px 22px;
+        font-size: 15px;
+    }
+
+    .rodape-conteudo {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .rodape-marca {
+        grid-column: auto;
+    }
+
+    .rodape-marca img {
+        margin: 0 auto 15px;
+    }
+
+    .rodape-links,
+    .rodape-contato {
+        align-items: center;
+    }
+
+    .whatsapp-flutuante {
+        right: 15px;
+        bottom: 15px;
+        padding: 13px;
+    }
+
+    .whatsapp-flutuante span {
+        display: none;
+    }
+}
+
+/* ========================================
+   TELAS MUITO PEQUENAS
+======================================== */
+
+@media (max-width: 360px) {
+
+    nav {
+        gap: 8px 12px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .inicio h1 {
+        font-size: 32px;
+    }
+
+    .projeto .imagem-projeto {
+        height: 145px;
+    }
+}
+
+/* ========================================
+   ACESSIBILIDADE
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ========================================
+   KZ DIGITAL - PLANOS PROFISSIONAIS
+======================================== */
+
+.planos {
+    background: #101010;
+    padding: 90px 0;
+}
+
+.planos h2 {
+    text-align: center;
+    color: #ffffff;
+}
+
+.planos .descricao-secao {
+    text-align: center;
+    max-width: 650px;
+    margin: 15px auto 25px;
+    color: #bdbdbd;
+}
+
+.destaque-planos {
+    display: table;
+    margin: 25px auto 40px;
+    padding: 10px 20px;
+    color: #ffffff;
+    background: rgba(229, 9, 20, 0.12);
+    border: 1px solid rgba(229, 9, 20, 0.5);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.planos .grade-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: stretch;
+}
+
+.plano-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 32px 26px;
+    background: linear-gradient(145deg, #1c1c1c, #111111);
+    border: 1px solid #303030;
+    border-radius: 16px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, border-color 0.3s ease,
+                box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.plano-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #e50914;
+}
+
+.plano-card:hover {
+    transform: translateY(-8px);
+    border-color: #e50914;
+    box-shadow: 0 18px 40px rgba(229, 9, 20, 0.12);
+}
+
+.plano-card .categoria {
+    color: #ff4b53;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 15px;
+}
+
+.plano-card h3 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.plano-card .preco-plano {
+    color: #ffffff;
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 5px 0 18px;
+}
+
+.plano-card > p:not(.preco-plano) {
+    color: #bdbdbd;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.plano-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    flex-grow: 1;
+}
+
+.plano-card li {
+    color: #eeeeee;
+    padding: 10px 0;
+    border-bottom: 1px solid #303030;
+    font-size: 14px;
+}
+
+.plano-card li::before {
+    content: "✓";
+    color: #e50914;
+    font-weight: 800;
+    margin-right: 10px;
+}
+
+.plano-card .botao {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: auto;
+    padding: 14px 18px;
+    background: #e50914;
+    color: #ffffff;
+    border: 1px solid #e50914;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.plano-card .botao:hover {
+    background: #ff1e28;
+    transform: translateY(-2px);
+}
+
+.observacao-planos {
+    text-align: center;
+    color: #999999;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 30px auto 0;
+    max-width: 650px;
+}
+
+/* TABLETS */
+@media (max-width: 900px) {
+    .planos .grade-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* CELULARES */
+@media (max-width: 600px) {
+    .planos {
+        padding: 65px 0;
+    }
+
+    .planos .grade-cards {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .plano-card {
+        padding: 28px 22px;
+    }
+
+    .plano-card .preco-plano {
+        font-size: 25px;
+    }
+
+    .destaque-planos {
+        text-align: center;
+        font-size: 10px;
+        padding: 10px 14px;
+    }
+}
+
+/* ========================================
+   KZ DIGITAL - PERGUNTAS FREQUENTES
+======================================== */
+
+.faq {
+    background: #090909;
+    padding: 85px 0;
+}
+
+.faq h2 {
+    text-align: center;
+    color: #ffffff;
+}
+
+.faq .descricao-secao {
+    text-align: center;
+    color: #bdbdbd;
+    margin: 15px auto 40px;
+}
+
+.faq-lista {
+    max-width: 850px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-item {
+    background: #181818;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: border-color 0.3s ease;
+}
+
+.faq-item:hover,
+.faq-item[open] {
+    border-color: #e50914;
+}
+
+.faq-item summary {
+    position: relative;
+    padding: 21px 55px 21px 22px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #e50914;
+    font-size: 25px;
+    font-weight: 400;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+}
+
+.faq-item p {
+    padding: 0 22px 22px;
+    color: #bdbdbd;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .faq {
+        padding: 60px 0;
+    }
+
+    .faq-item summary {
+        font-size: 14px;
+        padding: 18px 48px 18px 16px;
+    }
+
+    .faq-item p {
+        padding: 0 16px 18px;
+    }
+}
+
+/* ========================================
+   KZ DIGITAL - CHAMADA COMERCIAL
+   VISUAL MINIMALISTA E ELEGANTE
+======================================== */
+
+.chamada-comercial {
+    background: #111111;
+    border-top: 1px solid #252525;
+    border-bottom: 1px solid #252525;
+    padding: 95px 0;
+}
+
+.chamada-conteudo {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.chamada-etiqueta {
+    display: inline-block;
+    color: #e50914;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.chamada-comercial h2 {
+    color: #ffffff;
+    font-size: clamp(30px, 5vw, 45px);
+    line-height: 1.2;
+    margin-bottom: 22px;
+    font-weight: 800;
+}
+
+.chamada-comercial h2::after {
+    display: none;
+}
+
+.chamada-comercial h2 span {
+    color: #e50914;
+}
+
+.chamada-comercial p {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    color: #c0c0c0;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.chamada-comercial .botao {
+    margin-bottom: 22px;
+}
+
+.chamada-observacao {
+    display: block;
+    color: #888888;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+
+    .chamada-comercial {
+        padding: 65px 0;
+    }
+
+    .chamada-comercial h2 {
+        font-size: 30px;
+    }
+
+    .chamada-comercial p {
+        font-size: 15px;
+    }
+
+    .chamada-etiqueta {
+        font-size: 10px;
+    }
+
+}
